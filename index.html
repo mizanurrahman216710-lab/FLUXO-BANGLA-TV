@@ -3,319 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fluxo Bangla TV</title>
-<meta name="description" content="Fluxo Bangla TV: বাংলাদেশ ও বিশ্বের সর্বশেষ খবর, ভিডিও ও বিশ্লেষণ">
+<title>আমাদের সম্পর্কে | Fluxo Bangla TV</title>
+<meta name="description" content="Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক অনলাইন সংবাদমাধ্যম। সত্য, নিরপেক্ষতা ও দায়িত্বশীলতার সঙ্গে সংবাদ পরিবেশনই আমাদের লক্ষ্য।">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-/* Layout: masthead + category nav, lead story with side stories, filterable story grid beside a most-read rail, video strip; a story opens in a reader view. All content comes from news.json */
 :root{
   --bg:#F4F6F8; --surface:#FFFFFF; --fg:#101B26; --muted:#5B6975; --line:#DCE2E8;
-  --accent:#007C86; --accent-fg:#FFFFFF; --ink:#0B1722; --ink-fg:#F2F6F9; --live:#C8352B;
-  --t-bd:#DCEBF0; --t-eco:#E3EDDD; --t-sport:#F2E6D3; --t-tech:#E2E3F2; --t-ent:#F2DEE6; --t-op:#E6E6E6;
+  --accent:#007C86; --accent-fg:#FFFFFF; --ink:#0B1722; --ink-fg:#F2F6F9;
   --display:'Noto Serif Bengali','Kalpurush',Georgia,serif;
   --body:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
   --latin:'Space Grotesk',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0C141B; --surface:#131E27; --fg:#E9EEF2; --muted:#93A1AD; --line:#243240;
-  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; --live:#FF7468;
-  --t-bd:#17323A; --t-eco:#1F3123; --t-sport:#3A2F1C; --t-tech:#22254A; --t-ent:#3F2230; --t-op:#2A2F34; color-scheme:dark}}
+  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0C141B; --surface:#131E27; --fg:#E9EEF2; --muted:#93A1AD; --line:#243240;
-  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; --live:#FF7468;
-  --t-bd:#17323A; --t-eco:#1F3123; --t-sport:#3A2F1C; --t-tech:#22254A; --t-ent:#3F2230; --t-op:#2A2F34; color-scheme:dark}
-
+  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;margin:0}
 a{color:inherit;text-decoration:none}
-a:hover h2,a:hover h3,a:hover h1,a:hover .t{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3,p{margin:0}
-h2,h3,h1{font-family:var(--display);line-height:1.4;text-wrap:balance}
-
-.strip{background:var(--ink);color:var(--ink-fg);font-size:14px}
-.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:6px}
-.strip span:last-child{opacity:.75}
-
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.4;text-wrap:balance}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mast{background:var(--surface);border-bottom:1px solid var(--line)}
-.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:16px;max-width:1160px}
 .logo{display:flex;align-items:center;gap:12px}
 .logo-mark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font:700 26px/1 var(--latin)}
-.logo-text{font-family:var(--latin);font-weight:700;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.02em;line-height:1}
-.logo-text small{display:block;font:600 .72rem/1 var(--latin);letter-spacing:.32em;color:var(--accent);margin-top:6px;text-transform:uppercase}
-.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--live)}
-
-nav{background:var(--surface);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav button{font:500 15px var(--body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;white-space:nowrap}
-nav button:hover{color:var(--fg)}
-nav button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
-
-.brk{display:flex;gap:12px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--line)}
-.tag{background:var(--live);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:4px;white-space:nowrap}
-.brk p{min-width:0;font-weight:500}
-
-main{padding-block:28px 12px}
-.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px}
-.lead{display:block}
-.lead .thumb{aspect-ratio:16/9}
-.lead h1{font:800 clamp(1.5rem,4.2vw,2.3rem)/1.4 var(--display);text-wrap:balance;margin-top:14px}
-.lead p.s{color:var(--muted);margin-top:8px;max-width:62ch}
-.side{display:flex;flex-direction:column;min-width:0}
-.side a{padding-block:14px;border-top:1px solid var(--line)}
-.side a:first-child{border-top:0;padding-top:0}
-.side h3{font-size:1.1rem;font-weight:700}
-
-.kicker{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
-.meta{font-size:13px;color:var(--muted);margin-top:4px}
-
-.thumb{background:var(--t-bd);border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px}
-.thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--fg) 5%,transparent) 14px 15px)}
-.thumb b{position:relative;z-index:1;font:600 12px var(--latin);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;max-width:none}
-.thumb.c-eco{background:var(--t-eco)}.thumb.c-sport{background:var(--t-sport)}
-.thumb.c-tech{background:var(--t-tech)}.thumb.c-ent{background:var(--t-ent)}.thumb.c-op{background:var(--t-op)}
-
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:36px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:18px}
-.sec-h h2{font-size:1.3rem;font-weight:800}
-.sec-h span{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px 20px}
-.card{display:flex;flex-direction:column;gap:10px;min-width:0}
-.card .thumb{aspect-ratio:16/10}
-.card h3{font-size:1.08rem;font-weight:700}
-.empty,.err{color:var(--muted);padding:24px 0}
-.err{color:var(--live);font-weight:600}
-
-.rail{min-width:0}
-.rail ol{list-style:none;margin:0;padding:0;counter-reset:r}
-.rail li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding-block:14px;border-bottom:1px solid var(--line)}
-.rail li::before{content:counter(r,bengali);font:800 1.5rem/1.2 var(--display);color:var(--accent)}
-.rail h3{font-size:1rem;font-weight:600}
-
-.vid{margin-top:40px;background:var(--ink);color:var(--ink-fg);padding-block:30px}
-.vid .sec-h{border-color:var(--ink-fg)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.v{display:flex;flex-direction:column;gap:10px;min-width:0}
-.v .thumb{aspect-ratio:16/9;background:#16293A}
-.v .thumb::after{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.05) 14px 15px)}
-.play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:var(--accent);z-index:3}
-.play::before{content:"";position:absolute;left:18px;top:13px;border-left:15px solid var(--accent-fg);border-top:10px solid transparent;border-bottom:10px solid transparent}
-.dur{position:absolute;right:8px;bottom:8px;z-index:3;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:0 6px;border-radius:3px}
-.v h3{font-size:1rem;font-weight:600}
-.v a:hover h3{color:var(--accent)}
-
-.reader{max-width:760px;display:flex;flex-direction:column;gap:12px}
-.back{color:var(--accent);font-weight:600;align-self:flex-start;padding-block:4px}
-.reader h1{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800}
-.reader .thumb{aspect-ratio:16/9;margin-block:8px}
-.reader .para{font-size:1.1rem;line-height:1.9;max-width:68ch}
-
+.logo-text{font-family:var(--latin);font-weight:700;font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.02em;line-height:1}
+.logo-text small{display:block;font:600 .7rem/1 var(--latin);letter-spacing:.32em;color:var(--accent);margin-top:6px;text-transform:uppercase}
+.home{font-weight:600;color:var(--accent)}
+.hero{background:var(--ink);color:var(--ink-fg);padding-block:40px}
+.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800}
+.hero p{margin-top:10px;color:color-mix(in srgb,var(--ink-fg) 78%,transparent);max-width:56ch}
+main{padding-block:36px 48px;display:flex;flex-direction:column;gap:32px}
+.about h2{font-size:1.5rem;font-weight:800;margin-bottom:14px}
+.about p{max-width:66ch}
+.about p+p{margin-top:14px}
+.about .close{margin-top:18px;font-weight:600;color:var(--accent)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.box h2{font-size:1.25rem;font-weight:800;margin-bottom:12px}
+.box ul{padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.box li::marker{color:var(--accent)}
 footer{background:var(--surface);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px;font-size:14px;color:var(--muted);max-width:1160px}
 footer strong{font-family:var(--latin);color:var(--fg)}
-
-@media (max-width:860px){
-  .top{grid-template-columns:minmax(0,1fr)}
-  .cols{grid-template-columns:minmax(0,1fr)}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer a{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
 
-<div class="strip"><div class="wrap"><span id="today"></span><span id="notice"></span></div></div>
-
 <header class="mast"><div class="wrap">
-  <a class="logo" href="#" aria-label="Fluxo Bangla TV হোম">
+  <a class="logo" href="./" aria-label="Fluxo Bangla TV হোম">
     <span class="logo-mark" aria-hidden="true">F</span>
     <span class="logo-text">Fluxo<small>Bangla TV</small></span>
   </a>
-  <span class="live"><i></i>সরাসরি সম্প্রচার</span>
+  <a class="home" href="./">← হোমে ফিরুন</a>
 </div></header>
 
-<nav aria-label="বিভাগ"><div class="wrap" id="tabs"></div></nav>
+<section class="hero"><div class="wrap">
+  <h1>সত্যের সন্ধানে, সংবাদের সঙ্গে</h1>
+  <p>নিরপেক্ষ সংবাদ, সঠিক তথ্য এবং বিশ্বস্ত সংবাদ পরিবেশনের প্রত্যয়ে।</p>
+</div></section>
 
-<div class="wrap" id="brkWrap" hidden><div class="brk"><span class="tag">শিরোনাম</span><p id="brk"></p></div></div>
+<main class="wrap">
+  <section class="about">
+    <h2>Fluxo Bangla TV – আমাদের সম্পর্কে</h2>
+    <p>Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক অনলাইন সংবাদমাধ্যম। দেশ ও বিদেশের গুরুত্বপূর্ণ সংবাদ, রাজনীতি, অর্থনীতি, শিক্ষা, প্রযুক্তি, খেলাধুলা, বিনোদনসহ সমসাময়িক নানা বিষয়ে দর্শকদের কাছে সংবাদ পৌঁছে দেওয়াই আমাদের লক্ষ্য।</p>
+    <p>আমরা সংবাদ পরিবেশনে সত্যতা, নিরপেক্ষতা, দায়িত্বশীলতা ও পেশাদারিত্বকে গুরুত্ব দিতে প্রতিশ্রুতিবদ্ধ।</p>
+    <p>দেশের প্রত্যন্ত অঞ্চল থেকে শুরু করে আন্তর্জাতিক অঙ্গনের গুরুত্বপূর্ণ ঘটনাগুলো দ্রুত ও নির্ভরযোগ্যভাবে তুলে ধরতে Fluxo Bangla TV কাজ করতে আগ্রহী।</p>
+    <p>আমাদের উদ্দেশ্য শুধু সংবাদ প্রকাশ নয়; বরং সঠিক তথ্যের মাধ্যমে জনসচেতনতা বৃদ্ধি এবং দায়িত্বশীল সাংবাদিকতার চর্চাকে এগিয়ে নেওয়া।</p>
+    <p class="close">Fluxo Bangla TV – আপনার প্রতিদিনের সংবাদসঙ্গী।</p>
+  </section>
 
-<main>
-  <div class="wrap" id="home">
-    <section class="top" aria-label="প্রধান খবর">
-      <div id="leadBox"></div>
-      <div class="side" id="side"></div>
+  <div class="pair">
+    <section class="box">
+      <h2>আমাদের লক্ষ্য</h2>
+      <p>সত্য, বস্তুনিষ্ঠতা ও দায়িত্বশীলতার সঙ্গে সংবাদ পরিবেশন করা।</p>
     </section>
-    <div class="cols">
-      <section aria-label="খবর">
-        <div class="sec-h"><h2 id="secTitle">সর্বশেষ</h2><span id="count"></span></div>
-        <div class="grid" id="grid"></div>
-      </section>
-      <aside class="rail" id="rail" aria-label="সর্বাধিক পঠিত">
-        <div class="sec-h"><h2>সর্বাধিক পঠিত</h2></div>
-        <ol id="pop"></ol>
-      </aside>
-    </div>
+    <section class="box">
+      <h2>আমাদের উদ্দেশ্য</h2>
+      <ul>
+        <li>জাতীয় ও আন্তর্জাতিক সংবাদ প্রকাশ।</li>
+        <li>জনগণের গুরুত্বপূর্ণ সমস্যা তুলে ধরা।</li>
+        <li>শিক্ষা, স্বাস্থ্য ও প্রযুক্তিবিষয়ক তথ্য প্রচার।</li>
+        <li>খেলাধুলা ও বিনোদনের সংবাদ পরিবেশন।</li>
+        <li>ভুয়া খবর ও বিভ্রান্তিকর তথ্যের বিরুদ্ধে সচেতনতা তৈরি।</li>
+        <li>স্বাধীন ও দায়িত্বশীল সাংবাদিকতার চর্চা করা।</li>
+      </ul>
+    </section>
   </div>
-  <article class="wrap reader" id="reader" hidden></article>
 </main>
-
-<section class="vid" id="vid" aria-label="ভিডিও" hidden>
-  <div class="wrap">
-    <div class="sec-h"><h2>ভিডিও</h2><span>Fluxo Bangla TV</span></div>
-    <div class="vgrid" id="vgrid"></div>
-  </div>
-</section>
 
 <footer><div class="wrap">
   <span><strong>Fluxo Bangla TV</strong> · সব খবর, সবার আগে</span>
-  <span>© Fluxo Bangla TV</span>
+  <a href="./">সর্বশেষ খবর</a>
 </div></footer>
 
-<script>
-(function(){
-var CATS=[["সব","all"],["বাংলাদেশ","bd"],["অর্থনীতি","eco"],["খেলা","sport"],["প্রযুক্তি","tech"],["বিনোদন","ent"],["মতামত","op"]];
-var KEY={};CATS.forEach(function(c){KEY[c[0]]=c[1]});
-var SITE="Fluxo Bangla TV";
-var cur="সব",stories=[],videos=[],sorted=[];
-
-function $(i){return document.getElementById(i)}
-function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯".charAt(d)})}
-function fmt(s){
-  if(!s)return "";
-  try{return new Date(s+"T00:00:00+06:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"})}catch(e){return s}
+</body>
+</html><!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আমাদের সম্পর্কে | Fluxo Bangla TV</title>
+<meta name="description" content="Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক অনলাইন সংবাদমাধ্যম। সত্য, নিরপেক্ষতা ও দায়িত্বশীলতার সঙ্গে সংবাদ পরিবেশনই আমাদের লক্ষ্য।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --fg:#101B26; --muted:#5B6975; --line:#DCE2E8;
+  --accent:#007C86; --accent-fg:#FFFFFF; --ink:#0B1722; --ink-fg:#F2F6F9;
+  --display:'Noto Serif Bengali','Kalpurush',Georgia,serif;
+  --body:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  --latin:'Space Grotesk',system-ui,sans-serif;
 }
-function key(s){return KEY[s.category]||"bd"}
-function href(s){return "#news-"+s._id}
-function metaText(s){return [s.category,fmt(s.date)].filter(Boolean).join(" · ")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C141B; --surface:#131E27; --fg:#E9EEF2; --muted:#93A1AD; --line:#243240;
+  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C141B; --surface:#131E27; --fg:#E9EEF2; --muted:#93A1AD; --line:#243240;
+  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.4;text-wrap:balance}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--surface);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:16px;max-width:1160px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font:700 26px/1 var(--latin)}
+.logo-text{font-family:var(--latin);font-weight:700;font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.02em;line-height:1}
+.logo-text small{display:block;font:600 .7rem/1 var(--latin);letter-spacing:.32em;color:var(--accent);margin-top:6px;text-transform:uppercase}
+.home{font-weight:600;color:var(--accent)}
+.hero{background:var(--ink);color:var(--ink-fg);padding-block:40px}
+.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800}
+.hero p{margin-top:10px;color:color-mix(in srgb,var(--ink-fg) 78%,transparent);max-width:56ch}
+main{padding-block:36px 48px;display:flex;flex-direction:column;gap:32px}
+.about h2{font-size:1.5rem;font-weight:800;margin-bottom:14px}
+.about p{max-width:66ch}
+.about p+p{margin-top:14px}
+.about .close{margin-top:18px;font-weight:600;color:var(--accent)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.box h2{font-size:1.25rem;font-weight:800;margin-bottom:12px}
+.box ul{padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.box li::marker{color:var(--accent)}
+footer{background:var(--surface);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px;font-size:14px;color:var(--muted);max-width:1160px}
+footer strong{font-family:var(--latin);color:var(--fg)}
+footer a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
 
-function thumb(s){
-  var t=el("div","thumb c-"+key(s));
-  t.appendChild(el("b",null,s.category||""));
-  if(s.image){
-    var im=document.createElement("img");
-    im.alt=s.title||"";im.loading="lazy";
-    im.onerror=function(){im.remove()};
-    im.src=s.image;
-    t.appendChild(im);
-  }
-  return t;
-}
-function card(s){
-  var a=el("a","card");a.href=href(s);
-  a.appendChild(thumb(s));
-  a.appendChild(el("span","kicker",s.category||""));
-  a.appendChild(el("h3","t",s.title));
-  a.appendChild(el("p","meta",fmt(s.date)));
-  return a;
-}
+<header class="mast"><div class="wrap">
+  <a class="logo" href="./" aria-label="Fluxo Bangla TV হোম">
+    <span class="logo-mark" aria-hidden="true">F</span>
+    <span class="logo-text">Fluxo<small>Bangla TV</small></span>
+  </a>
+  <a class="home" href="./">← হোমে ফিরুন</a>
+</div></header>
 
-function renderHome(){
-  document.title=SITE;
-  $("reader").hidden=true;$("home").hidden=false;
-  $("vid").hidden=!videos.length;
+<section class="hero"><div class="wrap">
+  <h1>সত্যের সন্ধানে, সংবাদের সঙ্গে</h1>
+  <p>নিরপেক্ষ সংবাদ, সঠিক তথ্য এবং বিশ্বস্ত সংবাদ পরিবেশনের প্রত্যয়ে।</p>
+</div></section>
 
-  var lead=sorted[0];
-  var lb=$("leadBox");lb.textContent="";
-  if(lead){
-    var a=el("a","lead");a.href=href(lead);
-    a.appendChild(thumb(lead));
-    a.appendChild(el("h1","t",lead.title));
-    if(lead.summary)a.appendChild(el("p","s",lead.summary));
-    a.appendChild(el("p","meta",metaText(lead)));
-    lb.appendChild(a);
-  }
-  var side=$("side");side.textContent="";
-  sorted.slice(1,4).forEach(function(s){
-    var a=el("a");a.href=href(s);
-    a.appendChild(el("span","kicker",s.category||""));
-    a.appendChild(el("h3","t",s.title));
-    a.appendChild(el("p","meta",fmt(s.date)));
-    side.appendChild(a);
-  });
+<main class="wrap">
+  <section class="about">
+    <h2>Fluxo Bangla TV – আমাদের সম্পর্কে</h2>
+    <p>Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক অনলাইন সংবাদমাধ্যম। দেশ ও বিদেশের গুরুত্বপূর্ণ সংবাদ, রাজনীতি, অর্থনীতি, শিক্ষা, প্রযুক্তি, খেলাধুলা, বিনোদনসহ সমসাময়িক নানা বিষয়ে দর্শকদের কাছে সংবাদ পৌঁছে দেওয়াই আমাদের লক্ষ্য।</p>
+    <p>আমরা সংবাদ পরিবেশনে সত্যতা, নিরপেক্ষতা, দায়িত্বশীলতা ও পেশাদারিত্বকে গুরুত্ব দিতে প্রতিশ্রুতিবদ্ধ।</p>
+    <p>দেশের প্রত্যন্ত অঞ্চল থেকে শুরু করে আন্তর্জাতিক অঙ্গনের গুরুত্বপূর্ণ ঘটনাগুলো দ্রুত ও নির্ভরযোগ্যভাবে তুলে ধরতে Fluxo Bangla TV কাজ করতে আগ্রহী।</p>
+    <p>আমাদের উদ্দেশ্য শুধু সংবাদ প্রকাশ নয়; বরং সঠিক তথ্যের মাধ্যমে জনসচেতনতা বৃদ্ধি এবং দায়িত্বশীল সাংবাদিকতার চর্চাকে এগিয়ে নেওয়া।</p>
+    <p class="close">Fluxo Bangla TV – আপনার প্রতিদিনের সংবাদসঙ্গী।</p>
+  </section>
 
-  var list=cur==="সব"?sorted.slice(4):sorted.filter(function(s){return s.category===cur});
-  var g=$("grid");g.textContent="";
-  list.forEach(function(s){g.appendChild(card(s))});
-  if(!list.length)g.appendChild(el("p","empty","এই বিভাগে এখন আর খবর নেই।"));
-  $("secTitle").textContent=cur==="সব"?"সর্বশেষ":cur;
-  $("count").textContent=list.length?bn(list.length)+"টি খবর":"";
+  <div class="pair">
+    <section class="box">
+      <h2>আমাদের লক্ষ্য</h2>
+      <p>সত্য, বস্তুনিষ্ঠতা ও দায়িত্বশীলতার সঙ্গে সংবাদ পরিবেশন করা।</p>
+    </section>
+    <section class="box">
+      <h2>আমাদের উদ্দেশ্য</h2>
+      <ul>
+        <li>জাতীয় ও আন্তর্জাতিক সংবাদ প্রকাশ।</li>
+        <li>জনগণের গুরুত্বপূর্ণ সমস্যা তুলে ধরা।</li>
+        <li>শিক্ষা, স্বাস্থ্য ও প্রযুক্তিবিষয়ক তথ্য প্রচার।</li>
+        <li>খেলাধুলা ও বিনোদনের সংবাদ পরিবেশন।</li>
+        <li>ভুয়া খবর ও বিভ্রান্তিকর তথ্যের বিরুদ্ধে সচেতনতা তৈরি।</li>
+        <li>স্বাধীন ও দায়িত্বশীল সাংবাদিকতার চর্চা করা।</li>
+      </ul>
+    </section>
+  </div>
+</main>
 
-  var pop=sorted.filter(function(s){return s.popular}).slice(0,5);
-  if(!pop.length)pop=sorted.slice(0,5);
-  var ol=$("pop");ol.textContent="";
-  pop.forEach(function(s){
-    var li=document.createElement("li"),a=el("a");a.href=href(s);
-    a.appendChild(el("h3","t",s.title));li.appendChild(a);ol.appendChild(li);
-  });
-  $("rail").hidden=!pop.length;
+<footer><div class="wrap">
+  <span><strong>Fluxo Bangla TV</strong> · সব খবর, সবার আগে</span>
+  <a href="./">সর্বশেষ খবর</a>
+</div></footer>
 
-  var vg=$("vgrid");vg.textContent="";
-  videos.forEach(function(v){
-    var a=el(v.link?"a":"div","v");
-    if(v.link){a.href=v.link;a.target="_blank";a.rel="noopener"}
-    var t=el("div","thumb");
-    if(v.image){var im=document.createElement("img");im.alt="";im.loading="lazy";im.onerror=function(){im.remove()};im.src=v.image;t.appendChild(im)}
-    t.appendChild(el("span","play"));
-    if(v.duration)t.appendChild(el("span","dur",v.duration));
-    a.appendChild(t);a.appendChild(el("h3",null,v.title));
-    vg.appendChild(a);
-  });
-
-  Array.prototype.forEach.call($("tabs").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===cur)});
-}
-
-function renderReader(s){
-  $("home").hidden=true;$("brkWrap").hidden=true;$("vid").hidden=true;
-  var r=$("reader");r.hidden=false;r.textContent="";
-  var back=el("a","back","← সব খবর");back.href="#";
-  r.appendChild(back);
-  r.appendChild(el("span","kicker",s.category||""));
-  r.appendChild(el("h1",null,s.title));
-  r.appendChild(el("p","meta",fmt(s.date)));
-  if(s.image)r.appendChild(thumb(s));
-  var body=Array.isArray(s.body)?s.body:(s.body?String(s.body).split(/\n\n+/):[s.summary||""]);
-  body.forEach(function(p){if(p)r.appendChild(el("p","para",p))});
-  document.title=s.title+" | "+SITE;
-  window.scrollTo(0,0);
-}
-
-function route(){
-  var h=location.hash;
-  if(h.indexOf("#news-")===0){
-    var id=h.slice(6),s=null;
-    sorted.forEach(function(x){if(x._id===id)s=x});
-    if(s){renderReader(s);return}
-  }
-  $("brkWrap").hidden=!$("brk").textContent;
-  renderHome();
-}
-
-CATS.forEach(function(c){
-  var b=el("button",null,c[0]);b.type="button";b.dataset.k=c[0];
-  b.addEventListener("click",function(){cur=c[0];if(location.hash){location.hash=""}else{route()}});
-  $("tabs").appendChild(b);
-});
-window.addEventListener("hashchange",route);
-try{$("today").textContent=new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"})}catch(e){}
-
-fetch("news.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()}).then(function(d){
-  stories=(d.stories||[]).map(function(s,i){
-    s._id=String(s.id||("n"+(i+1))).replace(/[^A-Za-z0-9-]/g,"")||("n"+(i+1));
-    return s;
-  });
-  sorted=stories.slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});
-  videos=d.videos||[];
-  $("brk").textContent=d.breaking||"";
-  $("notice").textContent=d.notice||"";
-  route();
-}).catch(function(){
-  $("home").textContent="";
-  $("home").appendChild(el("p","err","খবর লোড করা যায়নি। news.json ফাইলে কমা বা উদ্ধৃতি চিহ্নে ভুল থাকতে পারে, ফাইলটি আবার দেখুন।"));
-});
-})();
-</script>
 </body>
 </html>
