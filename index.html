@@ -313,7 +313,7 @@ fetch("news.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(
   route();
 }).catch(function(){
   $("home").textContent="";
- 
+  $("home").appendChild(el("p","err","খবর লোড করা যায়নি। news.json ফাইলে কমা বা উদ্ধৃতি চিহ্নে ভুল থাকতে পারে, ফাইলটি আবার দেখুন।"));
 });
 })();
 </script>
