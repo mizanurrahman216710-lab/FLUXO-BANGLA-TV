@@ -1,118 +1,24 @@
-{<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>পরিচিত হোক Fluxo Bangla TV</title>
+<div style="max-width:850px;margin:20px auto;padding:25px;background:#ffffff;color:#222;font-family:Arial,sans-serif;line-height:1.9;border-radius:12px;">
 
-<style>
-* {
-  box-sizing: border-box;
-}
+<h1 style="text-align:center;color:#007c66;">
+🌐 পরিচিত হোক Fluxo Bangla TV
+</h1>
 
-body {
-  margin: 0;
-  padding: 20px;
-  background: #f4f6f8;
-  color: #222;
-  font-family: Arial, sans-serif;
-  line-height: 1.8;
-}
-
-.container {
-  max-width: 850px;
-  margin: 25px auto;
-  padding: 30px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-}
-
-h1 {
-  color: #007c66;
-  text-align: center;
-  font-size: 27px;
-}
-
-.tagline {
-  text-align: center;
-  color: #d18b00;
-  font-weight: bold;
-  font-size: 18px;
-}
-
-h2 {
-  color: #007c66;
-  font-size: 21px;
-  border-left: 4px solid #007c66;
-  padding-left: 12px;
-  margin-top: 28px;
-}
-
-p {
-  font-size: 16px;
-  text-align: justify;
-}
-
-ul {
-  padding-left: 25px;
-}
-
-li {
-  margin-bottom: 8px;
-}
-
-.footer {
-  margin-top: 30px;
-  padding: 18px;
-  background: #007c66;
-  color: white;
-  text-align: center;
-  border-radius: 8px;
-}
-
-.footer strong {
-  font-size: 18px;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 10px;
-  }
-
-  .container {
-    padding: 20px;
-  }
-
-  h1 {
-    font-size: 23px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<h1>🌐 পরিচিত হোক Fluxo Bangla TV</h1>
-
-<div class="tagline">
+<p style="text-align:center;font-size:19px;font-weight:bold;color:#d18b00;">
 সত্যের সন্ধানে, সংবাদের পাশে।
-</div>
-
-<p>
-Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক অনলাইন সংবাদমাধ্যম।
-দেশ-বিদেশের গুরুত্বপূর্ণ সংবাদ, সমসাময়িক ঘটনা এবং
-জনস্বার্থসংশ্লিষ্ট তথ্য পাঠকদের কাছে তুলে ধরাই আমাদের লক্ষ্য।
 </p>
 
 <p>
-আমরা বিশ্বাস করি, সংবাদ শুধু তথ্য প্রকাশের মাধ্যম নয়;
-বরং মানুষের কাছে সঠিক তথ্য পৌঁছে দেওয়ার একটি গুরুত্বপূর্ণ দায়িত্ব।
+Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক অনলাইন সংবাদমাধ্যম। দেশ-বিদেশের গুরুত্বপূর্ণ সংবাদ, সমসাময়িক ঘটনা এবং জনস্বার্থসংশ্লিষ্ট তথ্য পাঠকদের কাছে তুলে ধরাই আমাদের লক্ষ্য।
 </p>
 
-<h2>🎯 আমাদের লক্ষ্য</h2>
+<p>
+আমরা বিশ্বাস করি, সংবাদ শুধু তথ্য প্রকাশের মাধ্যম নয়; বরং মানুষের কাছে সঠিক তথ্য পৌঁছে দেওয়ার একটি গুরুত্বপূর্ণ দায়িত্ব।
+</p>
+
+<h2 style="color:#007c66;border-left:4px solid #007c66;padding-left:12px;">
+🎯 আমাদের লক্ষ্য
+</h2>
 
 <ul>
 <li>সত্য ও নির্ভরযোগ্য সংবাদ প্রকাশ করা।</li>
@@ -122,24 +28,24 @@ Fluxo Bangla TV একটি বাংলা ভাষাভিত্তিক �
 <li>পাঠকদের কাছে দ্রুত সংবাদ পৌঁছে দেওয়া।</li>
 </ul>
 
-<h2>📰 আমাদের অঙ্গীকার</h2>
+<h2 style="color:#007c66;border-left:4px solid #007c66;padding-left:12px;">
+📰 আমাদের অঙ্গীকার
+</h2>
 
 <p>
-Fluxo Bangla TV সত্য, নিরপেক্ষতা ও দায়িত্বশীলতাকে
-গুরুত্ব দিয়ে সংবাদ পরিবেশনে প্রতিশ্রুতিবদ্ধ।
-প্রতিটি সংবাদ প্রকাশের ক্ষেত্রে তথ্যের যথার্থতা
-ও পাঠকের আস্থাকে প্রাধান্য দেওয়াই আমাদের প্রত্যাশা।
+Fluxo Bangla TV সত্য, নিরপেক্ষতা ও দায়িত্বশীলতাকে গুরুত্ব দিয়ে সংবাদ পরিবেশনে প্রতিশ্রুতিবদ্ধ। প্রতিটি সংবাদ প্রকাশের ক্ষেত্রে তথ্যের যথার্থতা ও পাঠকের আস্থাকে প্রাধান্য দেওয়াই আমাদের প্রত্যাশা।
 </p>
 
-<h2>❤️ আমাদের সঙ্গে থাকুন</h2>
+<h2 style="color:#007c66;border-left:4px solid #007c66;padding-left:12px;">
+❤️ আমাদের সঙ্গে থাকুন
+</h2>
 
 <p>
-আপনাদের ভালোবাসা, সহযোগিতা ও বিশ্বাসই
-আমাদের এগিয়ে যাওয়ার অনুপ্রেরণা।
+আপনাদের ভালোবাসা, সহযোগিতা ও বিশ্বাসই আমাদের এগিয়ে যাওয়ার অনুপ্রেরণা।
 </p>
 
-<div class="footer">
-<strong>Fluxo Bangla TV</strong>
+<div style="background:#007c66;color:white;text-align:center;padding:20px;border-radius:8px;margin-top:25px;">
+<strong style="font-size:20px;">Fluxo Bangla TV</strong>
 <br>
 সত্যের সন্ধানে, সংবাদের পাশে।
 <br>
@@ -147,6 +53,3 @@ Fluxo Bangla TV সত্য, নিরপেক্ষতা ও দায়িত
 </div>
 
 </div>
-
-</body>
-</html>}
