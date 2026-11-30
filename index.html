@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluxo Bangla TV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: masthead + category nav, lead story with side stories, filterable story grid beside a most-read rail, video strip, footer */
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --fg:#101B26; --muted:#5B6975; --line:#DCE2E8;
+  --accent:#007C86; --accent-fg:#FFFFFF; --ink:#0B1722; --ink-fg:#F2F6F9; --live:#C8352B;
+  --t-bd:#DCEBF0; --t-eco:#E3EDDD; --t-sport:#F2E6D3; --t-tech:#E2E3F2; --t-ent:#F2DEE6; --t-op:#E6E6E6;
+  --display:'Noto Serif Bengali','Kalpurush',Georgia,serif;
+  --body:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  --latin:'Space Grotesk',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C141B; --surface:#131E27; --fg:#E9EEF2; --muted:#93A1AD; --line:#243240;
+  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; --live:#FF7468;
+  --t-bd:#17323A; --t-eco:#1F3123; --t-sport:#3A2F1C; --t-tech:#22254A; --t-ent:#3F2230; --t-op:#2A2F34; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C141B; --surface:#131E27; --fg:#E9EEF2; --muted:#93A1AD; --line:#243240;
+  --accent:#4FC6CF; --accent-fg:#06232A; --ink:#050C12; --ink-fg:#E9EEF2; --live:#FF7468;
+  --t-bd:#17323A; --t-eco:#1F3123; --t-sport:#3A2F1C; --t-tech:#22254A; --t-ent:#3F2230; --t-op:#2A2F34; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;margin:0}
+a{color:inherit;text-decoration:none}
+a:hover h2,a:hover h3,a:hover .t{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+h2,h3{font-family:var(--display);line-height:1.4;text-wrap:balance}
+
+/* top strip */
+.strip{background:var(--ink);color:var(--ink-fg);font-size:14px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:6px}
+.strip span:last-child{opacity:.75}
+
+/* masthead */
+.mast{background:var(--surface);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font:700 26px/1 var(--latin)}
+.logo-text{font-family:var(--latin);font-weight:700;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.02em;line-height:1}
+.logo-text small{display:block;font:600 .72rem/1 var(--latin);letter-spacing:.32em;color:var(--accent);margin-top:6px;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--live)}
+
+nav{background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{font:500 15px var(--body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--fg)}
+nav button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
+
+/* breaking line */
+.brk{display:flex;gap:12px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--line)}
+.tag{background:var(--live);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:4px;white-space:nowrap}
+.brk p{min-width:0;font-weight:500}
+
+main{padding-block:28px 12px}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px}
+.lead .thumb{aspect-ratio:16/9}
+.lead h1{font:800 clamp(1.5rem,4.2vw,2.3rem)/1.4 var(--display);text-wrap:balance;margin-top:14px}
+.lead p.s{color:var(--muted);margin-top:8px;max-width:62ch}
+.side{display:flex;flex-direction:column;gap:0;min-width:0}
+.side a{padding-block:14px;border-top:1px solid var(--line)}
+.side a:first-child{border-top:0;padding-top:0}
+.side h3{font-size:1.1rem;font-weight:700}
+
+.kicker{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.meta{font-size:13px;color:var(--muted);margin-top:4px}
+
+.thumb{background:var(--t-bd);border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px}
+.thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--fg) 5%,transparent) 14px 15px)}
+.thumb b{position:relative;z-index:1;font:600 12px var(--latin);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.c-eco .thumb,.thumb.c-eco{background:var(--t-eco)}.c-sport .thumb,.thumb.c-sport{background:var(--t-sport)}
+.c-tech .thumb,.thumb.c-tech{background:var(--t-tech)}.c-ent .thumb,.thumb.c-ent{background:var(--t-ent)}
+.c-op .thumb,.thumb.c-op{background:var(--t-op)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:36px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:18px}
+.sec-h h2{font-size:1.3rem;font-weight:800}
+.sec-h span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px 20px}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .thumb{aspect-ratio:16/10}
+.card h3{font-size:1.08rem;font-weight:700}
+.empty{color:var(--muted);padding:24px 0}
+
+.rail{min-width:0}
+.rail ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.rail li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding-block:14px;border-bottom:1px solid var(--line)}
+.rail li::before{content:counter(r,bengali);font:800 1.5rem/1.2 var(--display);color:var(--accent)}
+.rail h3{font-size:1rem;font-weight:600}
+
+.vid{margin-top:40px;background:var(--ink);color:var(--ink-fg);padding-block:30px}
+.vid .sec-h{border-color:var(--ink-fg)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.v{display:flex;flex-direction:column;gap:10px;min-width:0}
+.v .thumb{aspect-ratio:16/9;background:#16293A}
+.v .thumb::after{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.05) 14px 15px)}
+.play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:var(--accent);z-index:1}
+.play::before{content:"";position:absolute;left:18px;top:13px;border-left:15px solid var(--accent-fg);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.dur{position:absolute;right:8px;bottom:8px;z-index:1;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:0 6px;border-radius:3px}
+.v h3{font-size:1rem;font-weight:600}
+.v a:hover h3{color:var(--accent)}
+
+footer{background:var(--surface);border-top:1px solid var(--line);margin-top:0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px;font-size:14px;color:var(--muted)}
+footer strong{font-family:var(--latin);color:var(--fg)}
+
+@media (max-width:860px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="strip"><div class="wrap"><span id="today">আজকের তারিখ</span><span>নমুনা সংস্করণ</span></div></div>
+
+<header class="mast"><div class="wrap">
+  <a class="logo" href="#" aria-label="Fluxo Bangla TV হোম">
+    <span class="logo-mark" aria-hidden="true">F</span>
+    <span class="logo-text">Fluxo<small>Bangla TV</small></span>
+  </a>
+  <span class="live"><i></i>সরাসরি সম্প্রচার</span>
+</div></header>
+
+<nav aria-label="বিভাগ"><div class="wrap" id="tabs"></div></nav>
+
+<div class="wrap">
+  <div class="brk"><span class="tag">শিরোনাম</span><p>নদীভাঙন রোধে নতুন বাঁধ প্রকল্পের কাজ শুরু, সঙ্গে আসছে সাতটি জেলায় আগাম সতর্কবার্তা ব্যবস্থা</p></div>
+</div>
+
+<main><div class="wrap">
+  <section class="top" aria-label="প্রধান খবর">
+    <a class="lead c-bd" href="#">
+      <div class="thumb"><b>প্রধান ছবি</b></div>
+      <h1 class="t">নদীভাঙন রোধে নতুন বাঁধ প্রকল্পের কাজ শুরু, প্রথম ধাপে উপকৃত হবে ১২ হাজার পরিবার</h1>
+      <p class="s">তিন বছর মেয়াদি প্রকল্পের প্রথম ধাপে সাতটি জেলার ঝুঁকিপূর্ণ এলাকায় স্থায়ী বাঁধ নির্মাণ হবে। সঙ্গে থাকছে নদীর পানির স্তরের ওপর নজর রাখার নতুন কেন্দ্র।</p>
+      <p class="meta">বাংলাদেশ · ৪০ মিনিট আগে</p>
+    </a>
+    <div class="side">
+      <a href="#"><span class="kicker">অর্থনীতি</span><h3 class="t">রপ্তানি আয়ে টানা তৃতীয় মাসে বৃদ্ধি, তৈরি পোশাকের পাশাপাশি এগিয়েছে চামড়া ও পাট</h3><p class="meta">১ ঘণ্টা আগে</p></a>
+      <a href="#"><span class="kicker">খেলা</span><h3 class="t">ঘরোয়া লিগে শীর্ষ দুই দলের লড়াই আজ, মাঠে থাকছে ১৮ হাজার দর্শক</h3><p class="meta">২ ঘণ্টা আগে</p></a>
+      <a href="#"><span class="kicker">প্রযুক্তি</span><h3 class="t">স্কুলে ডিজিটাল পাঠদান: গ্রামের শিক্ষকদের জন্য শুরু হলো বিনামূল্যে প্রশিক্ষণ</h3><p class="meta">৩ ঘণ্টা আগে</p></a>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section aria-label="সর্বশেষ খবর">
+      <div class="sec-h"><h2 id="secTitle">সর্বশেষ</h2><span id="count"></span></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <aside class="rail" aria-label="সর্বাধিক পঠিত">
+      <div class="sec-h"><h2>সর্বাধিক পঠিত</h2></div>
+      <ol>
+        <li><a href="#"><h3 class="t">শীতের আগে সবজির দাম কমছে, কোন বাজারে কত</h3></a></li>
+        <li><a href="#"><h3 class="t">ঢাকা-চট্টগ্রাম রুটে নতুন ট্রেন চালুর তারিখ জানাল রেলওয়ে</h3></a></li>
+        <li><a href="#"><h3 class="t">এইচএসসির ফল প্রকাশের সম্ভাব্য সময় নিয়ে শিক্ষা বোর্ডের ঘোষণা</h3></a></li>
+        <li><a href="#"><h3 class="t">মোবাইল ব্যাংকিংয়ে নতুন নিরাপত্তা নিয়ম, গ্রাহকের যা জানা দরকার</h3></a></li>
+        <li><a href="#"><h3 class="t">সুন্দরবনে বাঘশুমারির প্রস্তুতি শুরু</h3></a></li>
+      </ol>
+    </aside>
+  </div>
+</div>
+
+<section class="vid" aria-label="ভিডিও">
+  <div class="wrap">
+    <div class="sec-h"><h2>ভিডিও</h2><span>Fluxo Bangla TV</span></div>
+    <div class="vgrid">
+      <a class="v" href="#"><div class="thumb"><span class="play"></span><span class="dur">৪:১২</span></div><h3>নদীর পাড়ে একদিন: বাঁধ প্রকল্পের মাঠ প্রতিবেদন</h3></a>
+      <a class="v" href="#"><div class="thumb"><span class="play"></span><span class="dur">২:৪৫</span></div><h3>বাজার ঘুরে দেখা: এই সপ্তাহে কোন পণ্যের দাম কমল</h3></a>
+      <a class="v" href="#"><div class="thumb"><span class="play"></span><span class="dur">৬:৩০</span></div><h3>সাক্ষাৎকার: নতুন প্রজন্মের উদ্যোক্তাদের গল্প</h3></a>
+      <a class="v" href="#"><div class="thumb"><span class="play"></span><span class="dur">৩:০৮</span></div><h3>খেলার মাঠ থেকে: ম্যাচের আগে দুই দলের প্রস্তুতি</h3></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span><strong>Fluxo Bangla TV</strong> · সব খবর, সবার আগে</span>
+  <span>এই পাতার খবর, ছবি ও ভিডিও নমুনা মাত্র।</span>
+</div></footer>
+
+<script>
+var CATS=[["all","সব"],["bd","বাংলাদেশ"],["eco","অর্থনীতি"],["sport","খেলা"],["tech","প্রযুক্তি"],["ent","বিনোদন"],["op","মতামত"]];
+var NEWS=[
+["bd","কুয়াশায় ব্যাহত দূরপাল্লার যান চলাচল, মহাসড়কে বাড়তি সতর্কতা","৫০ মিনিট আগে"],
+["bd","জেলা পর্যায়ে নতুন স্বাস্থ্যকেন্দ্র চালু, সেবা মিলবে সপ্তাহের সাত দিন","১ ঘণ্টা আগে"],
+["eco","ডিসেম্বরে ধান কাটার মৌসুম: কৃষকের হাতে নগদ টাকা বাড়ার আশা","২ ঘণ্টা আগে"],
+["eco","ক্ষুদ্র ব্যবসায় সহজ শর্তে ঋণ, নতুন নীতিমালা কার্যকর","৩ ঘণ্টা আগে"],
+["sport","তরুণ পেসারদের নিয়ে নতুন প্রশিক্ষণ শিবির শুরু","২ ঘণ্টা আগে"],
+["sport","মেয়েদের ফুটবলে আন্তঃজেলা প্রতিযোগিতার সূচি ঘোষণা","৪ ঘণ্টা আগে"],
+["tech","দেশীয় স্টার্টআপের তৈরি কৃষি অ্যাপে যুক্ত হলো আবহাওয়ার পূর্বাভাস","৩ ঘণ্টা আগে"],
+["tech","সাইবার নিরাপত্তা সপ্তাহ: পাসওয়ার্ড সুরক্ষায় পাঁচটি সহজ অভ্যাস","৫ ঘণ্টা আগে"],
+["ent","বইমেলার আগে নতুন বইয়ের তালিকা প্রকাশ করছে প্রকাশকেরা","৪ ঘণ্টা আগে"],
+["ent","স্বাধীন নির্মাতাদের স্বল্পদৈর্ঘ্য চলচ্চিত্র উৎসব শুরু শুক্রবার","৬ ঘণ্টা আগে"],
+["op","মতামত: শহরের নদী বাঁচাতে স্থানীয় সরকারের ভূমিকা কতটা"," আজ সকাল"],
+["op","মতামত: স্কুলে ডিজিটাল শিক্ষার সুফল পৌঁছাবে কীভাবে","আজ সকাল"]
+];
+var label={};CATS.forEach(function(c){label[c[0]]=c[1]});
+var cur="all";
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function render(){
+  var list=NEWS.filter(function(n){return cur==="all"||n[0]===cur});
+  var g=document.getElementById("grid");g.innerHTML="";
+  list.forEach(function(n){
+    var a=document.createElement("a");a.className="card c-"+n[0];a.href="#";
+    a.innerHTML='<div class="thumb c-'+n[0]+'"><b>'+label[n[0]]+'</b></div><span class="kicker">'+label[n[0]]+'</span><h3 class="t">'+n[1]+'</h3><p class="meta">'+n[2].trim()+'</p>';
+    g.appendChild(a);
+  });
+  document.getElementById("secTitle").textContent=cur==="all"?"সর্বশেষ":label[cur];
+  document.getElementById("count").textContent=bn(list.length)+"টি খবর";
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===cur)});
+}
+var tabs=document.getElementById("tabs");
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.type="button";b.textContent=c[1];b.dataset.k=c[0];
+  b.addEventListener("click",function(){cur=c[0];render()});
+  tabs.appendChild(b);
+});
+try{document.getElementById("today").textContent=new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"})}catch(e){}
+render();
+</script>
+
+</body>
+</html>
