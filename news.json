@@ -1,4 +1,4 @@
-{
+{[
   <!doctype html>
 <html lang="bn">
 <head>
@@ -106,4 +106,4 @@ footer a{color:var(--accent);font-weight:600}
 
 </body>
 </html>
-}
+]}
